@@ -31,6 +31,8 @@ R = TypeVar("R")
 
 
 class HasDoc(Protocol):
+    """Class protocol for object with `__doc__` property."""
+
     __doc__: str | None
 
 

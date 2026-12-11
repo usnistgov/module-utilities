@@ -8,4 +8,5 @@ if TYPE_CHECKING:
 
 
 def resolve_docstring(obj: str | HasDoc) -> str:
+    """Extract docstring from str or object."""
     return obj if isinstance(obj, str) else (getdoc(obj) or "")

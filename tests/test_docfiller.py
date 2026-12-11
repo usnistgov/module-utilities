@@ -4,12 +4,15 @@
 from __future__ import annotations
 
 from textwrap import dedent
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
 from module_utilities import cached, docfiller
 from module_utilities.docfiller import DocFiller, dedent_recursive
+
+if TYPE_CHECKING:
+    from typing import Any
 
 # just testing on doc routine:
 
@@ -116,7 +119,10 @@ def test_indent_docstring_descriptor() -> None:
     def template() -> None:
         """hello"""
 
-    for descriptor in (property(template), cached.prop(template)):
+    for descriptor in (
+        property(cast("Any", template)),
+        cached.prop(cast("Any", template)),
+    ):
         assert docfiller.indent_docstring(descriptor, prefix=" ") == " hello"
         assert docfiller.indent_docstring(descriptor, prefix=None) == "hello"
 
@@ -176,7 +182,10 @@ def test_func_or_doc_descriptor() -> None:
         x : int
         """
 
-    for descriptor in (property(template), cached.prop(template)):
+    for descriptor in (
+        property(cast("Any", template)),
+        cached.prop(cast("Any", template)),
+    ):
         d = DocFiller.from_docstring(descriptor, combine_keys="parameters")
 
         @d.decorate

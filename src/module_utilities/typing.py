@@ -30,6 +30,10 @@ R = TypeVar("R")
 """Return Type"""
 
 
+class HasDoc(Protocol):
+    __doc__: str | None
+
+
 class HasCacheAttribute(Protocol):
     """Class protocol to mark class should have _cache attribute"""
 

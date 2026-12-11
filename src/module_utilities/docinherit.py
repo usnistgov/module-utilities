@@ -12,11 +12,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from ._utils import resolve_docstring
+
 if TYPE_CHECKING:
     from collections.abc import Callable
     from typing import TypeVar
 
     from .docfiller import DocFiller
+    from .typing import HasDoc
 
     F = TypeVar("F", bound=Callable[..., Any])
 
@@ -32,7 +35,7 @@ if HAS_INHERIT:
     from .options import DOC_SUB
 
     def doc_inherit(
-        parent: Callable[..., Any] | str,
+        parent: str | HasDoc,
     ) -> Callable[[F], F]:
         """
         Decorator interface to docstring_inheritance.inherit_numpy_docstring
@@ -115,7 +118,7 @@ if HAS_INHERIT:
         +      z parameter
 
         """
-        docstring = parent.__doc__ or "" if callable(parent) else parent
+        docstring = resolve_docstring(parent)
 
         if DOC_SUB:
 

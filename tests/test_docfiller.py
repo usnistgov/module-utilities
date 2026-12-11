@@ -8,7 +8,7 @@ from typing import cast
 
 import pytest
 
-from module_utilities import docfiller
+from module_utilities import cached, docfiller
 from module_utilities.docfiller import DocFiller, dedent_recursive
 
 # just testing on doc routine:
@@ -112,6 +112,15 @@ def test_indent_docstring() -> None:
     assert docfiller.indent_docstring("hello", prefix=None) == "hello"
 
 
+def test_indent_docstring_descriptor() -> None:
+    def template() -> None:
+        """hello"""
+
+    for descriptor in (property(template), cached.prop(template)):
+        assert docfiller.indent_docstring(descriptor, prefix=" ") == " hello"
+        assert docfiller.indent_docstring(descriptor, prefix=None) == "hello"
+
+
 def test_build_params_docstring() -> None:
     with pytest.raises(ValueError):  # ruff:ignore[pytest-raises-too-broad]
         _ = docfiller._build_param_docstring(name="", ptype="", desc=["hello"])
@@ -157,6 +166,24 @@ def test_func_or_doc() -> None:
         """{x}"""
 
     assert func.__doc__ == "x : int"
+
+
+def test_func_or_doc_descriptor() -> None:
+    def template() -> None:  # pylint: disable=differing-param-doc,differing-type-doc
+        """
+        Parameters
+        ----------
+        x : int
+        """
+
+    for descriptor in (property(template), cached.prop(template)):
+        d = DocFiller.from_docstring(descriptor, combine_keys="parameters")
+
+        @d.decorate
+        def func() -> None:
+            """{x}"""
+
+        assert func.__doc__ == "x : int"
 
 
 def test_docfiller_creation() -> None:

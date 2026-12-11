@@ -34,11 +34,16 @@ if TYPE_CHECKING:
     F = TypeVar("F", bound=Callable[..., Any])
 
 
+def _is_descriptor(obj: Any) -> bool:
+    """Whether ``obj`` is a descriptor, like ``property`` or ``cached.prop``."""
+    return hasattr(type(obj), "__get__")
+
+
 def indent_docstring(
     docstring: str | Callable[..., Any], prefix: str | None = "+  "
 ) -> str:
     """Create indented docstring"""
-    if callable(docstring):
+    if callable(docstring) or _is_descriptor(docstring):
         docstring = (docstring.__doc__ or "").strip()
 
     if prefix is not None:
@@ -287,7 +292,11 @@ def _parse_docstring(
 
 
     """
-    doc = inspect.getdoc(func_or_doc) if callable(func_or_doc) else func_or_doc
+    doc = (
+        inspect.getdoc(func_or_doc)
+        if callable(func_or_doc) or _is_descriptor(func_or_doc)
+        else func_or_doc
+    )
 
     parsed = cast(
         "dict[str, str | list[str] | list[Parameter]]",

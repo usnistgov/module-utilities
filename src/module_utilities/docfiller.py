@@ -6,7 +6,6 @@ Fill and share documentation (:mod:`~module_utilities.docfiller`)
 
 from __future__ import annotations
 
-import inspect
 from collections.abc import Iterable, Mapping
 from textwrap import dedent, indent
 from typing import (
@@ -18,6 +17,7 @@ from typing import (
 from . import cached
 from ._doc import doc as _pd_doc
 from ._typing_compat import override
+from ._utils import resolve_docstring
 from .attributedict import AttributeDict
 from .options import DOC_SUB
 from .vendored.docscrape import NumpyDocString, Parameter
@@ -29,18 +29,14 @@ if TYPE_CHECKING:
         TypeVar,
     )
 
-    from .typing import NestedMap, NestedMapVal
+    from .typing import HasDoc, NestedMap, NestedMapVal
 
     F = TypeVar("F", bound=Callable[..., Any])
 
 
-def indent_docstring(
-    docstring: str | Callable[..., Any], prefix: str | None = "+  "
-) -> str:
+def indent_docstring(docstring: str | HasDoc, prefix: str | None = "+  ") -> str:
     """Create indented docstring"""
-    if callable(docstring):
-        docstring = (docstring.__doc__ or "").strip()
-
+    docstring = resolve_docstring(docstring)
     if prefix is not None:
         return indent(docstring, prefix)
 
@@ -49,7 +45,7 @@ def indent_docstring(
 
 # Factory method to create doc_decorate
 def doc_decorate(  # pylint: disable=useless-param-doc,useless-type-doc
-    *docstrings: str | Callable[..., Any] | None,
+    *docstrings: str | HasDoc | None,
     _prepend: bool = False,
     **params: str,
 ) -> Callable[[F], F]:
@@ -230,7 +226,7 @@ def _params_to_string(
 
 
 def _parse_docstring(
-    func_or_doc: Callable[..., Any] | str, key_char: str = "|", expand: bool = True
+    func_or_doc: str | HasDoc, key_char: str = "|", expand: bool = True
 ) -> dict[str, str | dict[str, str]]:
     """
     Parse numpy style docstring from function or string to dictionary.
@@ -287,7 +283,7 @@ def _parse_docstring(
 
 
     """
-    doc = inspect.getdoc(func_or_doc) if callable(func_or_doc) else func_or_doc
+    doc = resolve_docstring(func_or_doc)
 
     parsed = cast(
         "dict[str, str | list[str] | list[Parameter]]",
@@ -718,7 +714,7 @@ class DocFiller:
 
     def __call__(
         self,
-        *templates: Callable[..., Any] | str,
+        *templates: str | HasDoc,
         _prepend: bool = False,
         **params: str,
     ) -> Callable[[F], F]:
@@ -941,7 +937,7 @@ class DocFiller:
     @classmethod
     def from_docstring(
         cls,
-        func_or_doc: Callable[..., Any] | str,
+        func_or_doc: str | HasDoc,
         namespace: str | None = None,
         combine_keys: str | Sequence[str] | None = None,
         key_char: str = "|",

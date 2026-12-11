@@ -96,4 +96,3 @@ Released on 2026-12-11.
 ### Contributors
 
 - [@arpitjain099](https://github.com/arpitjain099)
-

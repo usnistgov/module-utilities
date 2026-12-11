@@ -19,11 +19,11 @@ Changelog for `module-utilities`
 ### Changed
 
 - Revert to TypeVar `S` being invariant. This leads to some issues with
-  `cached.prop` decorator. However, the use of covariant `TypeVar` was a hack.
-  Instead, it is better in these cases to decorate with `@property` on top of
-  `@cached.meth`. mypy/pyright deal with `property` in a special way.
+`cached.prop` decorator. However, the use of covariant `TypeVar` was a hack.
+Instead, it is better in these cases to decorate with `@property` on top of
+`@cached.meth`. mypy/pyright deal with `property` in a special way.
 - To better work with the above, single parameter methods are caached using only
-  the method name, and no parameters.
+the method name, and no parameters.
 
 ## v0.8.0 — 2023-08-21
 
@@ -43,7 +43,7 @@ Changelog for `module-utilities`
 ### Added
 
 - Now include module `docinhert` to interface with
-  [docstring-inheritance](https://github.com/AntoineD/docstring-inheritance)
+[docstring-inheritance](https://github.com/AntoineD/docstring-inheritance)
 - Fully support mypy and pyright type checking.
 
 ## v0.5.0 — 2023-07-10
@@ -85,3 +85,14 @@ docstring to templates.
 ### Added
 
 - Add typing support. Passing mypy, pyright, pytype.
+## 0.11.1
+
+Released on 2026-12-11.
+
+### Bug fixes
+
+- fix: read docstrings from property and cached.prop descriptors ([#290](https://github.com/usnistgov/module-utilities/pull/290))
+
+### Contributors
+
+- [@arpitjain099](https://github.com/arpitjain099)

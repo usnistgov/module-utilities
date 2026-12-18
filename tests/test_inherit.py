@@ -1,6 +1,6 @@
 # pyright: strict
 # pylint: disable=missing-class-docstring,no-self-use,differing-param-doc,differing-type-doc
-# ruff:file-ignore[docstring-extraneous-parameter]
+# ruff:file-ignore[extraneous-docstring-parameter]
 from __future__ import annotations
 
 from textwrap import dedent

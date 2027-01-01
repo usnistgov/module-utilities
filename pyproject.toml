@@ -92,7 +92,7 @@ docs-spelling = [
 ipython = [ "ipython" ]
 mypy = [ "mypy[faster-cache]>=2.5.0" ]
 notebook = [ "ipykernel", "nbclient" ]
-nox = [ "nox>=2026.10.20" ]
+nox = [ "nox>=2026.12.24" ]
 optional = [ "module-utilities[all]" ]
 pylint = [ "pylint" ]
 pytest = [ "pytest" ]
